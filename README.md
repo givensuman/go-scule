@@ -1,33 +1,27 @@
-<div align="center">
-  <img src="./assets/logo.svg" alt="go-scule" width="200" />
-</div>
+![go-scule logo](./assets/logo.svg)
 
 # go-scule
 
-This is a port of the [unjs.io/scule](https://unjs.io/packages/scule) package to Go.
+[![Go Reference](https://pkg.go.dev/badge/github.com/givensuman/go-scule.svg)](https://pkg.go.dev/github.com/givensuman/go-scule)
 
-## Install
+## Installation
 
 ```bash
 go get github.com/givensuman/go-scule
 ```
 
-Import:
-
 ```go
-import (
-  "github.com/givensuman/go-scule"
-)
+import "github.com/givensuman/go-scule"
 ```
 
-## Utils
+## Usage
 
 ### `PascalCase(str string, normalize bool) string`
 
 Splits string and joins by PascalCase convention:
 
 ```go
-PascalCase("foo-bar_baz");
+scule.PascalCase("foo-bar_baz", false)
 // FooBarBaz
 ```
 
@@ -38,7 +32,7 @@ PascalCase("foo-bar_baz");
 Splits string and joins by camelCase convention:
 
 ```go
-CamelCase("foo-bar_baz");
+scule.CamelCase("foo-bar_baz", false)
 // fooBarBaz
 ```
 
@@ -47,7 +41,7 @@ CamelCase("foo-bar_baz");
 Splits string and joins by kebab-case convention:
 
 ```go
-KebabCase("fooBar_Baz");
+scule.KebabCase("fooBar_Baz")
 // foo-bar-baz
 ```
 
@@ -58,7 +52,7 @@ KebabCase("fooBar_Baz");
 Splits string and joins by snake_case convention:
 
 ```go
-SnakeCase("foo-barBaz");
+scule.SnakeCase("foo-barBaz")
 // foo_bar_baz
 ```
 
@@ -67,7 +61,7 @@ SnakeCase("foo-barBaz");
 Splits string and joins by flatcase convention:
 
 ```go
-FlatCase("foo-barBaz");
+scule.FlatCase("foo-barBaz")
 // foobarbaz
 ```
 
@@ -76,8 +70,8 @@ FlatCase("foo-barBaz");
 Split string and joins by Train-Case (a.k.a. HTTP-Header-Case) convention:
 
 ```go
-TrainCase("FooBARb");
-// Foo-Ba-Rb
+scule.TrainCase("FooBARb", false)
+// Foo-BA-Rb
 ```
 
 **Notice:** If an uppercase letter is followed by other uppercase letters (like `WWWAuthenticate`), they are preserved (=> `WWW-Authenticate`). You can use the `normalize` parameter for strictly only having the first letter uppercased.
@@ -88,7 +82,7 @@ With Title Case all words are capitalized, except for minor words.
 A compact regex of common minor words (such as `a`, `for`, `to`) is used to automatically keep them lower case.
 
 ```go
-TitleCase("this-IS-aTitle");
+scule.TitleCase("this-IS-aTitle", false)
 // This is a Title
 ```
 
@@ -97,7 +91,7 @@ TitleCase("this-IS-aTitle");
 Converts first character to upper case:
 
 ```go
-UpperFirst("hello world!");
+scule.UpperFirst("hello world!")
 // Hello world!
 ```
 
@@ -106,17 +100,26 @@ UpperFirst("hello world!");
 Converts first character to lower case:
 
 ```go
-LowerFirst("Hello world!");
+scule.LowerFirst("Hello world!")
 // hello world!
 ```
 
 ### `SplitByCase(str string, splitters ...string) []string`
 
-- Splits string by the splitters provided (default: `{"-", "_", "/", ".", " "}`)
+- Splits at the splitters provided, which may be longer than one character (default: `"-"`, `"_"`, `"/"`, `"."`, `" "`)
+- Keeps an empty part between two adjacent splitters
 - Splits when case changes from lower to upper or upper to lower
 - Ignores numbers for case changes
 - Case is preserved in returned value
 - Is an irreversible function since splitters are omitted
+
+## Requirements
+
+Requires Go 1.24 or later.
+
+## Acknowledgement
+
+This was a port of [unjs/scule](https://unjs.io/packages/scule) to Go.
 
 ## License
 
