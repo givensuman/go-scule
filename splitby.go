@@ -4,6 +4,7 @@ import (
 	"slices"
 	"strings"
 	"unicode"
+	"unicode/utf8"
 )
 
 // SplitByCase splits a string by the provided splitters
@@ -39,13 +40,29 @@ func SplitByCase(str string, splitters ...string) []string {
 	var previousWasUpper bool
 	var previousWasSplitter bool
 
-	runes := []rune(str)
-	for i, c := range runes {
+	// Try longer splitters first, so that "//" wins over "/"
+	splitters = slices.Clone(splitters)
+	slices.SortStableFunc(splitters, func(a, b string) int { return len(b) - len(a) })
+
+	first := true
+	for i := 0; i < len(str); {
+		c, size := utf8.DecodeRuneInString(str[i:])
 		isUpper := unicode.IsUpper(c)
-		isSplitter := slices.Contains(splitters, string(c))
+
+		var splitter string
+		for _, s := range splitters {
+			if s != "" && strings.HasPrefix(str[i:], s) {
+				splitter = s
+				break
+			}
+		}
+
+		atStart := first
+		first = false
 
 		// Splitter case
-		if isSplitter {
+		if splitter != "" {
+			i += len(splitter)
 			parts = append(parts, builder.String())
 			builder.Reset()
 
@@ -54,9 +71,11 @@ func SplitByCase(str string, splitters ...string) []string {
 			continue
 		}
 
+		i += size
+
 		if !previousWasSplitter {
 			// Rising edge case
-			if !previousWasUpper && isUpper && i > 0 {
+			if !previousWasUpper && isUpper && !atStart {
 				parts = append(parts, builder.String())
 
 				builder.Reset()
@@ -68,7 +87,7 @@ func SplitByCase(str string, splitters ...string) []string {
 			}
 
 			// Falling edge case
-			if previousWasUpper && !isUpper && builder.Len() > 1 {
+			if previousWasUpper && !isUpper && utf8.RuneCountInString(builder.String()) > 1 {
 				s := []rune(builder.String())
 				lastRune := s[len(s)-1]
 

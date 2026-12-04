@@ -25,7 +25,8 @@ var titleCaseExceptionsRe = regexp.MustCompile(`(?i)^(a|an|and|as|at|but|by|for|
 //	TitleCase("this-IS-aTitle", true) // This is a Title
 //	TitleCase("THIS is a TITLE", true) // This is a Title
 func TitleCase(str string, normalize bool) string {
-	s := SplitByCase(str)
+	// Repeated separators leave empty words, which would double the spaces
+	s := filterWhitespace(SplitByCase(str))
 
 	for i, str := range s {
 		if i > 0 && titleCaseExceptionsRe.MatchString(str) {
