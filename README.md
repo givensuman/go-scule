@@ -2,16 +2,18 @@
 
 # go-scule
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/givensuman/go-scule.svg)](https://pkg.go.dev/github.com/givensuman/go-scule)
+[![Go Reference](https://pkg.go.dev/badge/tangled.org/given.tngl.sh/go-scule.svg)](https://pkg.go.dev/tangled.org/given.tngl.sh/go-scule)
+
+Developed on [Tangled](https://tangled.org/given.tngl.sh/go-scule). The [GitHub repository](https://github.com/givensuman/go-scule) is a mirror.
 
 ## Installation
 
 ```bash
-go get github.com/givensuman/go-scule
+go get tangled.org/given.tngl.sh/go-scule
 ```
 
 ```go
-import "github.com/givensuman/go-scule"
+import "tangled.org/given.tngl.sh/go-scule"
 ```
 
 ## Usage

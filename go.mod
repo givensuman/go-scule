@@ -1,4 +1,4 @@
-module github.com/givensuman/go-scule
+module tangled.org/given.tngl.sh/go-scule
 
 go 1.24.0
 

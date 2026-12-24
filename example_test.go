@@ -3,7 +3,7 @@ package scule_test
 import (
 	"fmt"
 
-	"github.com/givensuman/go-scule"
+	"tangled.org/given.tngl.sh/go-scule"
 )
 
 func ExamplePascalCase() {

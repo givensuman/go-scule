@@ -3,7 +3,7 @@ package scule_test
 import (
 	"testing"
 
-	"github.com/givensuman/go-scule"
+	"tangled.org/given.tngl.sh/go-scule"
 	"github.com/stretchr/testify/assert"
 )
 
