@@ -3,8 +3,8 @@ package scule_test
 import (
 	"testing"
 
-	"tangled.org/given.tngl.sh/go-scule"
 	"github.com/stretchr/testify/assert"
+	"tangled.org/given.tngl.sh/go-scule"
 )
 
 func TestUpperFirst(t *testing.T) {
